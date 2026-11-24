@@ -24,6 +24,7 @@ public class Input : MonoBehaviour
     [SerializeField] private Transform cameraHolder;
     [SerializeField] private float lookSensitivity = 0.2f;
     [SerializeField] private float maxLookAngle = 85f;
+    [SerializeField] private float damping = 1f;
 
     [Header("Animation")]
     [SerializeField] private Animator animator;
@@ -32,6 +33,9 @@ public class Input : MonoBehaviour
 
 
     private CharacterController cc;
+    //enemy camera lock
+    private GameObject LockedEnemy;
+    private bool TargetLocked;
     float pitch;
     float verticalVelocity;
 
@@ -72,12 +76,20 @@ public class Input : MonoBehaviour
 
     void Look()
     {
-        Vector2 look = lookRef.action.ReadValue<Vector2>() * lookSensitivity;
+        if (!TargetLocked)
+        {
+            Vector2 look = lookRef.action.ReadValue<Vector2>() * lookSensitivity;
 
-        transform.Rotate(0f, look.x, 0f); //yaw say no ahah
-        pitch = Mathf.Clamp(pitch - look.y, -30f, maxLookAngle);
-        cameraHolder.localRotation = Quaternion.Euler(pitch, 0f, 0f); //currently camera only
-
+            transform.Rotate(0f, look.x, 0f); //yaw say no ahah
+            pitch = Mathf.Clamp(pitch - look.y, -30f, maxLookAngle);
+            cameraHolder.localRotation = Quaternion.Euler(pitch, 0f, 0f); //currently camera only
+        }
+        else //target locked
+        {
+            Vector3 dir = LockedEnemy.transform.position - transform.position;
+            Quaternion targetRotation = Quaternion.LookRotation(dir);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * damping);
+        }
     }
 
     void Move()
@@ -99,17 +111,26 @@ public class Input : MonoBehaviour
 
     void TargetLock()
     {
-        Debug.Log("pressed E");
-        Collider[] hits = Physics.OverlapSphere(transform.position, 5f);
-
-        foreach (Collider hit in hits)
+        if (TargetLocked) TargetLocked = false;
+        else
         {
-            if (hit.CompareTag("Enemy"))
+            Debug.Log("pressed E");
+            Collider[] hits = Physics.OverlapSphere(transform.position, 5f);
+
+            foreach (Collider hit in hits)
             {
-                Debug.Log("FOUND ENEMY");
-                hit.transform.localScale = new Vector3(1, 1, 1);
+                Debug.Log("RAN COLLIDER CHECK");
+
+                if (hit.CompareTag("Enemy"))
+                {
+                    Debug.Log("FOUND ENEMY");
+                    //hit.transform.localScale = new Vector3(1, 1, 1);//debug check
+                    LockedEnemy = hit.gameObject;
+                    TargetLocked = true;
+                    break;
+                }
+
             }
         }
     }
-
 }
