@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Timeline;
 
 [RequireComponent(typeof(CharacterController))]
 public class Input : MonoBehaviour
@@ -25,6 +26,7 @@ public class Input : MonoBehaviour
     [SerializeField] private float lookSensitivity = 0.2f;
     [SerializeField] private float maxLookAngle = 85f;
     [SerializeField] private float damping = 1f;
+    [SerializeField] TargetMarker marker;
 
     [Header("Animation")]
     [SerializeField] private Animator animator;
@@ -111,7 +113,10 @@ public class Input : MonoBehaviour
 
     void TargetLock()
     {
-        if (TargetLocked) TargetLocked = false;
+        if (TargetLocked) { 
+            TargetLocked = false;
+            marker.SetTarget(null);
+        }
         else
         {
             Debug.Log("pressed E");
@@ -127,6 +132,8 @@ public class Input : MonoBehaviour
                     //hit.transform.localScale = new Vector3(1, 1, 1);//debug check
                     LockedEnemy = hit.gameObject;
                     TargetLocked = true;
+                    Transform point = hit.transform.Find("LockOnPoint");
+                    marker.SetTarget(point != null ? point : hit.transform);
                     break;
                 }
 
