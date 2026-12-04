@@ -30,6 +30,7 @@ public class Input : MonoBehaviour
 
     [Header("Animation")]
     [SerializeField] private Animator animator;
+    [SerializeField] SwordScript sword;
     static readonly int speedHash = Animator.StringToHash("speed");
 
 
@@ -115,7 +116,9 @@ public class Input : MonoBehaviour
     {
         if (TargetLocked) { 
             TargetLocked = false;
+            sword.Following = false;
             marker.SetTarget(null);
+            Cursor.lockState = CursorLockMode.Locked;
         }
         else
         {
@@ -132,8 +135,10 @@ public class Input : MonoBehaviour
                     //hit.transform.localScale = new Vector3(1, 1, 1);//debug check
                     LockedEnemy = hit.gameObject;
                     TargetLocked = true;
+                    sword.Following = true;
                     Transform point = hit.transform.Find("LockOnPoint");
                     marker.SetTarget(point != null ? point : hit.transform);
+                    Cursor.lockState = CursorLockMode.None;
                     break;
                 }
 
