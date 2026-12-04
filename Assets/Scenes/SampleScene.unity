@@ -2042,7 +2042,7 @@ MonoBehaviour:
   m_Weight: 1
   m_Data:
     m_Root: {fileID: 567845118}
-    m_Mid: {fileID: 567845116}
+    m_Mid: {fileID: 567845117}
     m_Tip: {fileID: 567845115}
     m_Target: {fileID: 1681827898}
     m_Hint: {fileID: 0}
@@ -2455,11 +2455,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b767c0ba14230334a9aa11e8be23935f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  attack: {fileID: -2187985755658729740, guid: 7e5c2575259b218459589495c021fee9, type: 3}
   restPose: {fileID: 527221582}
   reach: {x: 0.35, y: 0.25}
   maxRoll: 35
   maxPitch: 20
   smoothing: 20
+  attackSpeed: 1
+  maxSwordSwing: 1
   Following: 0
 --- !u!1 &2107515423
 GameObject:

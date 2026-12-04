@@ -34,15 +34,6 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Attack",
-                    "type": "Button",
-                    "id": "7562a652-7925-4b24-9008-31213feadf2f",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "Sprint",
                     "type": "Button",
                     "id": "2a71f2a6-23e9-42ab-9a94-0ca00a3e3f35",
@@ -55,6 +46,15 @@
                     "name": "TargetLock",
                     "type": "Button",
                     "id": "d3735800-ccbb-4f1f-b033-64a5ca693c83",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Attack1",
+                    "type": "Button",
+                    "id": "d2336f76-6f06-4309-86e0-4ca8ac2ff8ed",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -141,28 +141,6 @@
                 },
                 {
                     "name": "",
-                    "id": "0ed5aa7e-99a9-4e6f-81a2-9378118ef025",
-                    "path": "<Mouse>/leftButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Attack",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "0217957d-94af-41c2-8d96-90b38a407a48",
-                    "path": "",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Attack",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "7bcd5bb9-d199-4f80-ab37-0897c89a813b",
                     "path": "",
                     "interactions": "",
@@ -191,6 +169,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "TargetLock",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "fcd48f9d-f990-455e-a0b9-8a5df3a295d0",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Attack1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c5ec4b34-369f-4267-85ae-09147669adec",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Attack1",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
