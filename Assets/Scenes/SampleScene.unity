@@ -2062,6 +2062,8 @@ GameObject:
   - component: {fileID: 1525522483}
   - component: {fileID: 1525522485}
   - component: {fileID: 1525522484}
+  - component: {fileID: 1525522487}
+  - component: {fileID: 1525522486}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -2109,11 +2111,13 @@ MonoBehaviour:
   gravity: -20
   cameraHolder: {fileID: 790427914}
   lookSensitivity: 0.2
-  maxLookAngle: 80
+  maxLookAngle: 85
   damping: 20
   marker: {fileID: 461930337}
+  lockedHealth: {fileID: 1525522487}
   animator: {fileID: 789830716}
   sword: {fileID: 2090252148}
+  attack: {fileID: 1525522486}
 --- !u!143 &1525522485
 CharacterController:
   m_ObjectHideFlags: 0
@@ -2139,6 +2143,35 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 1.56, z: 0}
+--- !u!114 &1525522486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1525522482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44e911bd2042a3e4bb5893d15979fec8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
+  sword: {fileID: 2090252148}
+  baseDamage: 25
+  range: 5
+  arc: 90
+--- !u!114 &1525522487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1525522482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d851298bd0417554e8d1761fde92758a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 100
 --- !u!1 &1681827897
 GameObject:
   m_ObjectHideFlags: 0
@@ -2235,6 +2268,34 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4dd66a01b96c23d42943cbb88ccb8619, type: 3}
   m_PrefabInstance: {fileID: 1738405046}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1738011204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1738011200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac772369afb1e754fb6f136dbe06c024, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDeath
+  animator: {fileID: 0}
+  dieTrigger: Die
+  destroyDelay: 4
+--- !u!114 &1738011205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1738011200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d851298bd0417554e8d1761fde92758a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 100
 --- !u!1001 &1738405046
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2317,6 +2378,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4dd66a01b96c23d42943cbb88ccb8619, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1738011202}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4dd66a01b96c23d42943cbb88ccb8619, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1738011205}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4dd66a01b96c23d42943cbb88ccb8619, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1738011204}
   m_SourcePrefab: {fileID: 100100000, guid: 4dd66a01b96c23d42943cbb88ccb8619, type: 3}
 --- !u!1 &1861835116
 GameObject:
@@ -2462,7 +2529,40 @@ MonoBehaviour:
   maxPitch: 20
   smoothing: 20
   attackSpeed: 1
-  maxSwordSwing: 1
+  maxSwordSwing: 90
+  swingCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.3
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   Following: 0
 --- !u!1 &2107515423
 GameObject:

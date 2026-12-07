@@ -20,6 +20,9 @@ public class SwordScript : MonoBehaviour
     float attackProgress;
     bool attacking;
 
+    public event System.Action SwingPeaked;
+    bool peakFired;
+
     void Start() => followRot = transform.localRotation;
 
     private void LateUpdate()
@@ -43,6 +46,7 @@ public class SwordScript : MonoBehaviour
         if (!attacking && Mouse.current.leftButton.wasPressedThisFrame)
         {
             attacking = true;
+            peakFired = false;
             attackProgress = 0f;
         }
 
@@ -51,6 +55,7 @@ public class SwordScript : MonoBehaviour
         {
             attackProgress += Time.deltaTime * attackSpeed;
             swing = maxSwordSwing * swingCurve.Evaluate(Mathf.Clamp01(attackProgress));
+            if(!peakFired && attackProgress >= 0.3f) { peakFired = true; SwingPeaked?.Invoke(); }
             if (attackProgress >= 1f) attacking = false;
         }
 

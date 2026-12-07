@@ -27,10 +27,12 @@ public class Input : MonoBehaviour
     [SerializeField] private float maxLookAngle = 85f;
     [SerializeField] private float damping = 1f;
     [SerializeField] TargetMarker marker;
+    [SerializeField] Health lockedHealth;
 
     [Header("Animation")]
     [SerializeField] private Animator animator;
     [SerializeField] SwordScript sword;
+    [SerializeField] PlayerAttack attack;
     static readonly int speedHash = Animator.StringToHash("speed");
 
 
@@ -134,6 +136,10 @@ public class Input : MonoBehaviour
                     Debug.Log("FOUND ENEMY");
                     //hit.transform.localScale = new Vector3(1, 1, 1);//debug check
                     LockedEnemy = hit.gameObject;
+                    lockedHealth = hit.GetComponentInParent<Health>();
+                    if (lockedHealth != null) lockedHealth.Died += ReleaseLock;
+                    attack.Target = hit.transform;
+
                     TargetLocked = true;
                     sword.Following = true;
                     Transform point = hit.transform.Find("LockOnPoint");
@@ -145,4 +151,18 @@ public class Input : MonoBehaviour
             }
         }
     }
+
+    void ReleaseLock()
+    {
+        if (lockedHealth != null) lockedHealth.Died -= ReleaseLock;
+        lockedHealth = null;
+        LockedEnemy = null;
+        attack.Target = null;
+
+        TargetLocked = false;
+        sword.Following = false;
+        marker.SetTarget(null);
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
 }
