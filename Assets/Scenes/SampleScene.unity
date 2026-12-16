@@ -2248,9 +2248,11 @@ MonoBehaviour:
   cameraHolder: {fileID: 790427914}
   lookSensitivity: 0.2
   maxLookAngle: 85
-  damping: 20
-  marker: {fileID: 461930337}
+  minPitch: -30
   lockedHealth: {fileID: 1525522487}
+  lockRange: 5
+  lockTurnSpeed: 10
+  marker: {fileID: 461930337}
   animator: {fileID: 789830716}
   sword: {fileID: 2090252148}
   attack: {fileID: 1525522486}

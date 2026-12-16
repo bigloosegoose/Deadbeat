@@ -25,9 +25,14 @@ public class Input : MonoBehaviour
     [SerializeField] private Transform cameraHolder;
     [SerializeField] private float lookSensitivity = 0.2f;
     [SerializeField] private float maxLookAngle = 85f;
-    [SerializeField] private float damping = 1f;
-    [SerializeField] TargetMarker marker;
+    [SerializeField] private float minPitch = -30f;
     [SerializeField] Health lockedHealth;
+
+    [Header("Target Lock")]
+    [SerializeField] private float lockRange = 5f;
+    [SerializeField] private float lockTurnSpeed = 10f;
+    [SerializeField] TargetMarker marker;
+
 
     [Header("Animation")]
     [SerializeField] private Animator animator;
@@ -40,6 +45,7 @@ public class Input : MonoBehaviour
     private CharacterController cc;
     //enemy camera lock
     private GameObject LockedEnemy;
+    private Transform lockPoint;
     private bool TargetLocked;
     float pitch;
     float verticalVelocity;
@@ -61,6 +67,8 @@ public class Input : MonoBehaviour
 
     private void OnDisable()
     {
+        if (lockedHealth != null) lockedHealth.Died -= ReleaseLock;
+
         moveRef.action.Disable();
         lookRef.action.Disable();
         jumpRef.action.Disable();
@@ -72,6 +80,8 @@ public class Input : MonoBehaviour
     {
 
         if (Keyboard.current == null) return;
+
+        if (TargetLocked && LockedEnemy == null) ReleaseLock();
 
         Look();
         Move();
@@ -87,13 +97,23 @@ public class Input : MonoBehaviour
 
             transform.Rotate(0f, look.x, 0f); //yaw say no ahah
             pitch = Mathf.Clamp(pitch - look.y, -30f, maxLookAngle);
-            cameraHolder.localRotation = Quaternion.Euler(pitch, 0f, 0f); //currently camera only
+            cameraHolder.localRotation = Quaternion.Euler(pitch, 0f, 0f); //camera only
         }
         else //target locked
         {
-            Vector3 dir = LockedEnemy.transform.position - transform.position;
-            Quaternion targetRotation = Quaternion.LookRotation(dir);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * damping);
+
+            Vector3 to = lockPoint.position - cameraHolder.position;
+            Vector3 flat = new Vector3(to.x, 0f, to.z);
+            float k = 1f - Mathf.Exp(-lockTurnSpeed * Time.deltaTime);
+
+            if (flat.sqrMagnitude > 0.0001f) //correct at slightest deviation
+            {
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(flat), k);
+            }
+
+            float targetPitch = Mathf.Atan2(-to.y, flat.magnitude) * Mathf.Rad2Deg;
+            pitch = Mathf.Lerp(pitch, Mathf.Clamp(targetPitch, minPitch, maxLookAngle), k);
+            cameraHolder.localRotation = Quaternion.Euler(pitch, 0f, 0f);
         }
     }
 
@@ -103,7 +123,7 @@ public class Input : MonoBehaviour
         float speed = sprintRef.action.IsPressed() ? sprintSpeed : walkSpeed;
         Vector3 horizontal = (transform.right * input.x + transform.forward * input.y) * speed;
 
-        if (cc.isGrounded && verticalVelocity < 0f) verticalVelocity = -2f; // try zero
+        if (cc.isGrounded && verticalVelocity < 0f) verticalVelocity = -2f;
         if (cc.isGrounded && jumpRef.action.WasPressedThisFrame()) verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
 
 
@@ -134,7 +154,6 @@ public class Input : MonoBehaviour
                 if (hit.CompareTag("Enemy"))
                 {
                     Debug.Log("FOUND ENEMY");
-                    //hit.transform.localScale = new Vector3(1, 1, 1);//debug check
                     LockedEnemy = hit.gameObject;
                     lockedHealth = hit.GetComponentInParent<Health>();
                     if (lockedHealth != null) lockedHealth.Died += ReleaseLock;
@@ -142,8 +161,8 @@ public class Input : MonoBehaviour
 
                     TargetLocked = true;
                     sword.Following = true;
-                    Transform point = hit.transform.Find("LockOnPoint");
-                    marker.SetTarget(point != null ? point : hit.transform);
+                    lockPoint = hit.transform.Find("LockOnPoint");
+                    marker.SetTarget(lockPoint != null ? lockPoint : hit.transform);
                     Cursor.lockState = CursorLockMode.None;
                     break;
                 }
@@ -158,6 +177,7 @@ public class Input : MonoBehaviour
         lockedHealth = null;
         LockedEnemy = null;
         attack.Target = null;
+        
 
         TargetLocked = false;
         sword.Following = false;
