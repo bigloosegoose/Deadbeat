@@ -2197,6 +2197,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1525522483}
   - component: {fileID: 1525522485}
+  - component: {fileID: 1525522488}
   - component: {fileID: 1525522484}
   - component: {fileID: 1525522487}
   - component: {fileID: 1525522486}
@@ -2310,6 +2311,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+--- !u!114 &1525522488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1525522482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7a8a2e46bcc7d945a179fb2d60558f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  osuFile: {fileID: 4900000, guid: 25ad3121beb492b4baabcf2fc5e30ab9, type: 3}
 --- !u!1 &1681827897
 GameObject:
   m_ObjectHideFlags: 0

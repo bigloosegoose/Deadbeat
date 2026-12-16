@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-public enum HitKind { Slider, Circle };//my way
+public enum HitKind { Circle, Slider };
 
 public class TimingPoint
 {
@@ -31,7 +31,7 @@ public class BeatmapData
     public int AudioLeadIn; //general
     public int Mode; //general
 
-    public float CircleSize, ApproachRate, OverallDifficulty, SliderMultiplier; //difficulty
+    public float CircleSize, ApproachRate = -1f, OverallDifficulty, SliderMultiplier; //difficulty
     public List<TimingPoint> Timing = new List<TimingPoint>();
     public List<HitObjectData> HitObjects = new List<HitObjectData>();
 }
